@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frog Number Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #1a3a1a;
+      color: #eee;
+      overflow: hidden;
+    }
+
+    .frog-bg {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.15;
+      pointer-events: none;
+      animation: float linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(20deg); }
+    }
+
+    .card {
+      background: #163b16;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      width: 340px;
+      border: 2px solid #2e6b2e;
+      position: relative;
+      z-index: 1;
+    }
+
+    .frog-header {
+      font-size: 3rem;
+      margin-bottom: 4px;
+      animation: hop 1.5s ease-in-out infinite;
+    }
+
+    @keyframes hop {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    h1 { margin: 0 0 24px; font-size: 1.4rem; color: #7ecf7e; }
+    label { display: block; text-align: left; margin-bottom: 4px; font-size: 0.9rem; color: #9ec99e; }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #2e6b2e;
+      border-radius: 8px;
+      background: #0f2e0f;
+      color: #fff;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3a8a3a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover  { background: #2e6b2e; }
+    button:active { transform: scale(0.97); }
+
+    .result {
+      margin-top: 24px;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #7ecf7e;
+      min-height: 60px;
+    }
+
+    .frog-reaction {
+      font-size: 1.8rem;
+      min-height: 36px;
+      margin-top: 4px;
+    }
+
+    .error { color: #ff8080; font-size: 0.9rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <script>
+    // Spawn floating background frogs
+    const frogs = ['🐸', '🐸', '🐸', '🐢', '🌿', '🍃'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.classList.add('frog-bg');
+      el.textContent = frogs[Math.floor(Math.random() * frogs.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 12) + 's';
+      el.style.animationDelay = (Math.random() * 12) + 's';
+      el.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+      document.body.appendChild(el);
+    }
+  </script>
+
+  <div class="card">
+    <div class="frog-header">🐸</div>
+    <h1>Frog Number Generator</h1>
+    <label for="min">Min</label>
+    <input type="number" id="min" value="1">
+    <label for="max">Max</label>
+    <input type="number" id="max" value="100">
+    <button onclick="generate()">🐸 Generate!</button>
+    <div class="result" id="result">--</div>
+    <div class="frog-reaction" id="reaction"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const reactions = ['🐸', '🐸🐸', '🐸🐸🐸', '🌿🐸🌿', '🐸✨', '🍃🐸🍃', '🐸🎉'];
+
+    function generate() {
+      const min = parseInt(document.getElementById('min').value);
+      const max = parseInt(document.getElementById('max').value);
+      const error    = document.getElementById('error');
+      const result   = document.getElementById('result');
+      const reaction = document.getElementById('reaction');
+
+      if (isNaN(min) || isNaN(max)) {
+        error.textContent = 'Please enter valid numbers.';
+        result.textContent = '--';
+        reaction.textContent = '';
+        return;
+      }
+      if (min >= max) {
+        error.textContent = 'Min must be less than Max.';
+        result.textContent = '--';
+        reaction.textContent = '';
+        return;
+      }
+      error.textContent = '';
+      result.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
+      reaction.textContent = reactions[Math.floor(Math.random() * reactions.length)];
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+  </script>
+</body>
+</html>
